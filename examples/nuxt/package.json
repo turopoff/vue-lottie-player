@@ -14,7 +14,7 @@
     "lintfix": "prettier --write --list-different . && npm run lint:js -- --fix"
   },
   "dependencies": {
-    "nuxt": "^3.21.2",
+    "nuxt": "^3.21.7",
     "vue": "^3.5.32",
     "vue-lottie-player": "file:../.."
   },
