@@ -3,6 +3,7 @@ import type { CSSProperties } from "vue";
 declare const _default: typeof __VLS_export;
 export default _default;
 declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    runExpressions: BooleanConstructor;
     name: {
         type: StringConstructor;
         default: typeof import("../core/props.js").createDefaultName;
@@ -50,6 +51,7 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     ready: (animation: AnimationItem) => boolean;
     error: (error: Error) => boolean;
 }, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    runExpressions: BooleanConstructor;
     name: {
         type: StringConstructor;
         default: typeof import("../core/props.js").createDefaultName;
@@ -104,4 +106,5 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     loop: number | boolean;
     autoplay: boolean;
     renderer: import("lottie-web").RendererType;
+    runExpressions: boolean;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

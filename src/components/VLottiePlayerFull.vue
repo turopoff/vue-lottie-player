@@ -17,7 +17,10 @@ import type { VueLottiePlayerInstance } from "../types.js";
 
 export default defineComponent({
   name: "VueLottiePlayer",
-  props: playerProps,
+  props: {
+    ...playerProps,
+    runExpressions: Boolean
+  },
   emits: playerEmits,
 
   setup(props, { emit, expose }) {
@@ -159,7 +162,7 @@ export default defineComponent({
     );
 
     watch(
-      () => [props.source, props.src, props.animationData, props.renderer],
+      () => [props.source, props.src, props.animationData, props.renderer, props.runExpressions],
       () => {
         if (isMounted.value) {
           void loadAnimation();

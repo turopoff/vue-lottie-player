@@ -2,6 +2,7 @@
   "name": "vue-lottie-player-nuxt-example",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
@@ -14,17 +15,22 @@
     "lintfix": "prettier --write --list-different . && npm run lint:js -- --fix"
   },
   "dependencies": {
-    "nuxt": "^3.21.2",
-    "vue": "^3.5.32",
+    "nuxt": "^4.6.4",
+    "vue": "^3.5.44",
     "vue-lottie-player": "file:../.."
   },
   "overrides": {
-    "cross-spawn": "7.0.6",
     "anymatch": {
       "picomatch": "2.3.2"
     },
     "micromatch": {
       "picomatch": "2.3.2"
+    },
+    "archiver": {
+      "readdir-glob": "^4.0.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
     }
   },
   "devDependencies": {

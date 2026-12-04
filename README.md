@@ -2,7 +2,7 @@
 
 Type-safe Vue 3 wrapper around `lottie-web`, with a CSP-friendly default build and an opt-in full build for expression-heavy animations.
 
-This repository contains the published package in `src/`, shared demo animations in `examples/animations/`, and two local example apps for Vue 3 and Nuxt 3.
+This repository contains the published package in `src/`, shared demo animations in `examples/animations/`, and two local example apps for Vue 3 and Nuxt 4.
 
 `vue-lottie-player` gives you:
 
@@ -11,13 +11,13 @@ This repository contains the published package in `src/`, shared demo animations
 - a default light-player build that avoids `unsafe-eval`
 - a `/full` entry for animations that depend on After Effects expressions
 - imperative ref controls when you need direct playback access
-- straightforward Nuxt 3 integration with client-only registration
+- Nuxt integration with client-only registration
 
 Examples and focused docs:
 
 - [Live demo](https://turopoff.github.io/vue-lottie-player)
 - [Vue example app](./examples/vue)
-- [Nuxt 3 example app](./examples/nuxt)
+- [Nuxt 4 example app](./examples/nuxt)
 - [Usage notes](./docs/usage.md)
 - [Props reference](./docs/props.md)
 - [Events reference](./docs/events.md)
@@ -137,7 +137,7 @@ function pause() {
 </template>
 ```
 
-## Nuxt 3
+## Nuxt
 
 Because `lottie-web` depends on browser APIs, register the plugin on the client and render the component inside `<ClientOnly>`.
 
@@ -175,12 +175,18 @@ See the working example in [examples/nuxt](./examples/nuxt).
 
 The default package uses `lottie-web/build/player/lottie_light`, which is a better fit for environments with strict Content Security Policy rules.
 
-If your animation relies on After Effects expressions, import from the full build instead:
+For a trusted animation that relies on After Effects expressions, import from the full build and set `run-expressions` on the component:
 
 ```ts
 import "vue-lottie-player/style.css";
 import { VueLottiePlayer, VueLottiePlayerPlugin } from "vue-lottie-player/full";
 ```
+
+```vue
+<VueLottiePlayer :source="trustedAnimationSource" run-expressions />
+```
+
+Expressions are disabled by default. Enabling them lets the animation run JavaScript in the page, so only enable them for sources you control.
 
 Use the default entry unless you specifically need expression support.
 
@@ -268,7 +274,7 @@ If you are upgrading from the original Vue 2 line (`0.1.x`), these are the main 
 | Component name     | Global registration used `vLottiePlayer`, commonly rendered as `<v-lottie-player />`. | Global registration uses `VueLottiePlayer`.                                                                                       | Switch templates to `<VueLottiePlayer />` or `<vue-lottie-player />`.                           |
 | Source props       | `path` and `animationData` were the public loading props.                             | New typed `source` prop is the preferred API; `path` is removed; `src` and `animationData` are legacy bridge props.               | Replace `path="..."` with `:source="{ kind: 'url', value: ... }"` or, temporarily, `src="..."`. |
 | Events and control | `@animControl` exposed the raw lottie instance.                                       | `@ready` returns the animation instance, and the component exposes ref methods such as `play()`, `pause()`, and `getAnimation()`. | Replace `@animControl` listeners with `@ready` and/or a component ref.                          |
-| Default runtime    | Used the full `lottie-web` runtime by default.                                        | Uses `lottie-web/build/player/lottie_light` by default.                                                                           | If an animation depends on After Effects expressions, import from `vue-lottie-player/full`.     |
+| Default runtime    | Used the full `lottie-web` runtime by default.                                        | Uses `lottie-web/build/player/lottie_light` by default.                                                                           | For trusted animations with expressions, import from `vue-lottie-player/full` and set `run-expressions`. |
 | Public entrypoints | Consumers could reach package internals such as `src/index.js`.                       | Package exports are now limited to documented entrypoints.                                                                        | Use only `vue-lottie-player`, `vue-lottie-player/full`, and `vue-lottie-player/style.css`.      |
 
 Additional migration notes:
@@ -322,7 +328,7 @@ Relevant project areas:
 - `src/styles/index.css` for package styles
 - `examples/animations/` for the shared demo JSON files
 - `examples/vue/` for the Vite example app
-- `examples/nuxt/` for the Nuxt 3 example app
+- `examples/nuxt/` for the Nuxt 4 example app
 - `docs/` for focused usage, props, and events references
 
 ## License

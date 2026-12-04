@@ -59,6 +59,12 @@ import "vue-lottie-player/style.css";
 import { VueLottiePlayer, VueLottiePlayerPlugin } from "vue-lottie-player/full";
 ```
 
+```vue
+<VueLottiePlayer :source="trustedAnimationSource" run-expressions />
+```
+
+Expressions are disabled by default. Enable `run-expressions` only for trusted animations because expressions run JavaScript in the page.
+
 ## Nuxt Client Plugin
 
 ```ts
@@ -87,7 +93,6 @@ const remoteAnimationSource = {
 
 The published package ships its base styles at `vue-lottie-player/style.css`.
 The default package uses `lottie-web`'s light build so it works in strict CSP
-environments without `unsafe-eval`. If you need After Effects expression
-support, import from `vue-lottie-player/full` explicitly.
+environments without `unsafe-eval`.
 
 `src` and `animationData` remain available as deprecated bridge props for migration. Do not combine them with `source`.

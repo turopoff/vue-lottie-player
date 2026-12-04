@@ -1,6 +1,8 @@
 import type { Plugin } from "vue";
+import type { VueLottiePlayerProps as BasePlayerProps } from "./types.js";
 declare const VueLottiePlayerPlugin: Plugin;
 declare const VueLottiePlayer: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    runExpressions: BooleanConstructor;
     name: {
         type: StringConstructor;
         default: typeof import("./core/props.js").createDefaultName;
@@ -48,6 +50,7 @@ declare const VueLottiePlayer: import("vue").DefineComponent<import("vue").Extra
     ready: (animation: import("lottie-web").AnimationItem) => boolean;
     error: (error: Error) => boolean;
 }, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    runExpressions: BooleanConstructor;
     name: {
         type: StringConstructor;
         default: typeof import("./core/props.js").createDefaultName;
@@ -102,6 +105,10 @@ declare const VueLottiePlayer: import("vue").DefineComponent<import("vue").Extra
     loop: number | boolean;
     autoplay: boolean;
     renderer: import("lottie-web").RendererType;
+    runExpressions: boolean;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
+export type VueLottiePlayerProps = BasePlayerProps & {
+    runExpressions?: boolean;
+};
 export { VueLottiePlayer, VueLottiePlayerPlugin };
-export type { LottieDataSource, LottieSource, LottieUrlSource, VueLottiePlayerInstance, VueLottiePlayerProps } from "./types.js";
+export type { LottieDataSource, LottieSource, LottieUrlSource, VueLottiePlayerInstance } from "./types.js";

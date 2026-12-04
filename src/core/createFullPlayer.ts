@@ -1,4 +1,4 @@
-import type { AnimationItem, LottiePlayer } from "lottie-web";
+import type { AnimationItem, BaseRendererConfig, LottiePlayer } from "lottie-web";
 import { createPlayerError } from "./events.js";
 import { resolvePlayerSource } from "./props.js";
 import type { RuntimePlayerProps } from "./props.js";
@@ -20,19 +20,23 @@ export async function createAnimationPlayer({
   props
 }: {
   container: Element | null;
-  props: RuntimePlayerProps;
+  props: RuntimePlayerProps & { runExpressions: boolean };
 }): Promise<AnimationItem> {
   if (!container) {
     throw createPlayerError("Animation container is not available.");
   }
 
   const source = resolvePlayerSource(props);
+  const rendererSettings: BaseRendererConfig & { runExpressions: boolean } = {
+    runExpressions: props.runExpressions === true
+  };
   const lottie = await getLottie();
 
   return lottie.loadAnimation({
     container,
     name: props.name,
     renderer: props.renderer,
+    rendererSettings,
     loop: props.loop,
     autoplay: props.autoplay,
     path: source.kind === "url" ? source.value : undefined,

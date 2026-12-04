@@ -21,9 +21,9 @@ const remoteSources = [
     label: 'Scooter',
     url: 'https://raw.githubusercontent.com/turopoff/vue-lottie-player/master/examples/animations/scooter.json',
   },
-]
+] as const
 
-const remoteSourceIndex = ref(0)
+const remoteSourceIndex = ref<0 | 1>(0)
 const speed = ref<number>(1)
 const remotePlayer = ref<VueLottiePlayerInstance | null>(null)
 const localPlayer = ref<VueLottiePlayerInstance | null>(null)
@@ -117,10 +117,10 @@ watch(speed, applySpeed)
 <template>
   <main class="demo-shell">
     <section class="hero">
-      <p class="eyebrow">Nuxt 3 demo</p>
+      <p class="eyebrow">Nuxt 4 demo</p>
       <h1>vue-lottie-player</h1>
       <p class="lede">
-        This Nuxt 3 page mirrors the Vue example, while keeping the player
+        This Nuxt page mirrors the Vue example, while keeping the player
         client-only through Nuxt plugin registration and
         <code>&lt;ClientOnly&gt;</code>.
       </p>

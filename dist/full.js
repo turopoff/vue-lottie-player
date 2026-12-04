@@ -1,4 +1,4 @@
-import { defineComponent as b, ref as v, computed as L, onMounted as A, onBeforeUnmount as _, watch as m, nextTick as T, openBlock as x, createElementBlock as B, normalizeStyle as C } from "vue";
+import { defineComponent as b, ref as v, computed as L, onMounted as A, onBeforeUnmount as _, watch as m, nextTick as x, openBlock as T, createElementBlock as B, normalizeStyle as C } from "vue";
 const $ = {
   ready: (e) => !!e,
   error: (e) => e instanceof Error
@@ -28,14 +28,14 @@ function O(e, { onReady: o, onError: r }) {
     n.forEach((l) => l());
   };
 }
-const w = [String, Number], M = [Boolean, Number], z = Object, N = Object, E = /* @__PURE__ */ new Set();
+const E = [String, Number], M = [Boolean, Number], z = Object, N = Object, w = /* @__PURE__ */ new Set();
 function R() {
   var o;
   const e = globalThis.process;
   return typeof e < "u" && ((o = e.env) == null ? void 0 : o.NODE_ENV) !== "production";
 }
 function P(e) {
-  !R() || E.has(e) || (E.add(e), console.warn(`[vue-lottie-player] \`${e}\` is deprecated. Use \`source\` instead.`));
+  !R() || w.has(e) || (w.add(e), console.warn(`[vue-lottie-player] \`${e}\` is deprecated. Use \`source\` instead.`));
 }
 function j(e) {
   if (e.kind === "url") {
@@ -82,11 +82,11 @@ const W = {
     default: U
   },
   width: {
-    type: w,
+    type: E,
     default: "200px"
   },
   height: {
-    type: w,
+    type: E,
     default: "200px"
   },
   background: {
@@ -128,11 +128,14 @@ async function G({
 }) {
   if (!e)
     throw u("Animation container is not available.");
-  const r = F(o);
+  const r = F(o), i = {
+    runExpressions: o.runExpressions === !0
+  };
   return (await q()).loadAnimation({
     container: e,
     name: o.name,
     renderer: o.renderer,
+    rendererSettings: i,
     loop: o.loop,
     autoplay: o.autoplay,
     path: r.kind === "url" ? r.value : void 0,
@@ -141,7 +144,10 @@ async function G({
 }
 const H = b({
   name: "VueLottiePlayer",
-  props: W,
+  props: {
+    ...W,
+    runExpressions: Boolean
+  },
   emits: $,
   setup(e, { emit: o, expose: r }) {
     const i = v(null), n = v(null), f = L(() => ({
@@ -224,10 +230,10 @@ const H = b({
       () => [e.width, e.height],
       async () => {
         var t, a;
-        await T(), (a = (t = n.value) == null ? void 0 : t.resize) == null || a.call(t);
+        await x(), (a = (t = n.value) == null ? void 0 : t.resize) == null || a.call(t);
       }
     ), m(
-      () => [e.source, e.src, e.animationData, e.renderer],
+      () => [e.source, e.src, e.animationData, e.renderer, e.runExpressions],
       () => {
         s.value && g();
       },
@@ -246,7 +252,7 @@ const H = b({
   return r;
 };
 function J(e, o, r, i, n, f) {
-  return x(), B("div", {
+  return T(), B("div", {
     class: "vue-lottie-player",
     style: C(e.style),
     ref: "animContainer"
