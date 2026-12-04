@@ -175,7 +175,7 @@ See the working example in [examples/nuxt](./examples/nuxt).
 
 The default package uses `lottie-web/build/player/lottie_light`, which is a better fit for environments with strict Content Security Policy rules.
 
-For a trusted animation that relies on After Effects expressions, import from the full build and set `run-expressions` on the component:
+For a trusted animation that relies on After Effects expressions, import from the full build:
 
 ```ts
 import "vue-lottie-player/style.css";
@@ -183,10 +183,10 @@ import { VueLottiePlayer, VueLottiePlayerPlugin } from "vue-lottie-player/full";
 ```
 
 ```vue
-<VueLottiePlayer :source="trustedAnimationSource" run-expressions />
+<VueLottiePlayer :source="trustedAnimationSource" />
 ```
 
-Expressions are disabled by default. Enabling them lets the animation run JavaScript in the page, so only enable them for sources you control.
+The full build runs expressions by default. Expressions can run JavaScript in the page, so use them only with trusted animations. To disable expressions, set `:run-expressions="false"`.
 
 Use the default entry unless you specifically need expression support.
 
@@ -274,7 +274,7 @@ If you are upgrading from the original Vue 2 line (`0.1.x`), these are the main 
 | Component name     | Global registration used `vLottiePlayer`, commonly rendered as `<v-lottie-player />`. | Global registration uses `VueLottiePlayer`.                                                                                       | Switch templates to `<VueLottiePlayer />` or `<vue-lottie-player />`.                           |
 | Source props       | `path` and `animationData` were the public loading props.                             | New typed `source` prop is the preferred API; `path` is removed; `src` and `animationData` are legacy bridge props.               | Replace `path="..."` with `:source="{ kind: 'url', value: ... }"` or, temporarily, `src="..."`. |
 | Events and control | `@animControl` exposed the raw lottie instance.                                       | `@ready` returns the animation instance, and the component exposes ref methods such as `play()`, `pause()`, and `getAnimation()`. | Replace `@animControl` listeners with `@ready` and/or a component ref.                          |
-| Default runtime    | Used the full `lottie-web` runtime by default.                                        | Uses `lottie-web/build/player/lottie_light` by default.                                                                           | For trusted animations with expressions, import from `vue-lottie-player/full` and set `run-expressions`. |
+| Default runtime    | Used the full `lottie-web` runtime by default.                                        | Uses `lottie-web/build/player/lottie_light` by default.                                                                           | For trusted animations with expressions, import from `vue-lottie-player/full`. |
 | Public entrypoints | Consumers could reach package internals such as `src/index.js`.                       | Package exports are now limited to documented entrypoints.                                                                        | Use only `vue-lottie-player`, `vue-lottie-player/full`, and `vue-lottie-player/style.css`.      |
 
 Additional migration notes:

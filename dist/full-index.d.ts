@@ -2,7 +2,10 @@ import type { Plugin } from "vue";
 import type { VueLottiePlayerProps as BasePlayerProps } from "./types.js";
 declare const VueLottiePlayerPlugin: Plugin;
 declare const VueLottiePlayer: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
-    runExpressions: BooleanConstructor;
+    runExpressions: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
     name: {
         type: StringConstructor;
         default: typeof import("./core/props.js").createDefaultName;
@@ -50,7 +53,10 @@ declare const VueLottiePlayer: import("vue").DefineComponent<import("vue").Extra
     ready: (animation: import("lottie-web").AnimationItem) => boolean;
     error: (error: Error) => boolean;
 }, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
-    runExpressions: BooleanConstructor;
+    runExpressions: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
     name: {
         type: StringConstructor;
         default: typeof import("./core/props.js").createDefaultName;

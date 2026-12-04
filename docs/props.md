@@ -13,4 +13,4 @@
 
 `source` cannot be combined with `src` or `animationData`. The legacy props still work during migration, but they emit a development deprecation warning.
 
-The `vue-lottie-player/full` entry adds a `runExpressions` boolean prop (`run-expressions` in templates) with a default of `false`. Enable it only for trusted animations because expressions run JavaScript in the page.
+The `vue-lottie-player/full` entry adds a `runExpressions` boolean prop with a default of `true`. Set `:run-expressions="false"` in templates to disable expressions. Use expressions only with trusted animations because they can run JavaScript in the page.

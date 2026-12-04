@@ -19,7 +19,10 @@ export default defineComponent({
   name: "VueLottiePlayer",
   props: {
     ...playerProps,
-    runExpressions: Boolean
+    runExpressions: {
+      type: Boolean,
+      default: true
+    }
   },
   emits: playerEmits,
 

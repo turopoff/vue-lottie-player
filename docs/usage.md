@@ -60,10 +60,10 @@ import { VueLottiePlayer, VueLottiePlayerPlugin } from "vue-lottie-player/full";
 ```
 
 ```vue
-<VueLottiePlayer :source="trustedAnimationSource" run-expressions />
+<VueLottiePlayer :source="trustedAnimationSource" />
 ```
 
-Expressions are disabled by default. Enable `run-expressions` only for trusted animations because expressions run JavaScript in the page.
+The full build runs expressions by default. Use expressions only with trusted animations because they can run JavaScript in the page. Set `:run-expressions="false"` to disable them.
 
 ## Nuxt Client Plugin
 

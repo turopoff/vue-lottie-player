@@ -146,7 +146,10 @@ const H = b({
   name: "VueLottiePlayer",
   props: {
     ...W,
-    runExpressions: Boolean
+    runExpressions: {
+      type: Boolean,
+      default: !0
+    }
   },
   emits: $,
   setup(e, { emit: o, expose: r }) {
